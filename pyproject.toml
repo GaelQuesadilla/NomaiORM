@@ -1,0 +1,30 @@
+[project]
+name = "NomaiORM"
+version = "0.0.0"
+description = "Tiny ORM for python"
+requires-python = ">=3.13"
+
+dependencies = []
+
+license = { text = "MIT" }
+
+authors = [
+    { name = "Gael González", email = "gaelglz032@gmail.com" },
+]
+
+classifiers = [
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.backends.legacy:build"
+
+
+[project.optional-dependencies]
+
+dev = [
+    "pytest>=9.0"
+]
