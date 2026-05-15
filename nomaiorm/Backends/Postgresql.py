@@ -6,6 +6,8 @@ from nomaiorm.Fields.Field import (
 from nomaiorm.Model.Model import Model
 from typing import List
 
+from nomaiorm.Backends.AbstractBackend import AbstractBackend
+
 TYPE_MAP = {
     CharField: lambda f: f"CHAR({f.length})",
     VarCharField: lambda f: f"VARCHAR({f.max_length})",
@@ -21,7 +23,7 @@ TYPE_MAP = {
 }
 
 
-class PostgreSQL:
+class PostgreSQL(AbstractBackend):
 
     def _get_create_table_query(self, model: Model) -> str:
         columns = []
@@ -44,7 +46,7 @@ class PostgreSQL:
                 constraints.append("PRIMARY KEY")
 
             if isinstance(field, IdField):
-                constraints = ""
+                constraints.clear()
 
             columns.append(f"{name} {sql_type} {' '.join(constraints)}")
 
