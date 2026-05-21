@@ -1,5 +1,7 @@
 .vscode
 
+test/configs/*.ini
+
 
 # Created by https://gitignore.org
 # Python.gitignore

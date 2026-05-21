@@ -8,3 +8,7 @@ class NotImplemented(ORMException):
 
 class ValidationError(ORMException):
     """Raised when a field value fails validation"""
+
+
+class ConnectionError(ORMException):
+    """"Error in connection with the database"""

@@ -23,9 +23,9 @@ TYPE_MAP = {
 }
 
 
-class PostgreSQL(AbstractBackend):
+class PostgresSQBackend(AbstractBackend):
 
-    def _get_create_table_query(self, model: Model) -> str:
+    def get_create_table_query(model: Model) -> str:
         columns = []
 
         for name, field in model._fields.items():

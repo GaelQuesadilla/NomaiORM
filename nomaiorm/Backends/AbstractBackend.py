@@ -1,4 +1,4 @@
-from nomaiorm.Fields import (
+from nomaiorm.Fields.Field import (
     Field, CharField, VarCharField, TextField,
     SmallIntField, IntegerField, BigIntegerField,
     DateField, TimeField, BooleanField, IdField, HashField
@@ -6,7 +6,6 @@ from nomaiorm.Fields import (
 from nomaiorm.Model.Model import Model
 from typing import List
 from nomaiorm.Exceptions import NotImplemented
-from nomaiorm.QuerySet.QuerySet import QuerySet
 
 TYPE_MAP = {
     CharField: lambda f: f"CHAR({f.length})",
@@ -25,32 +24,20 @@ TYPE_MAP = {
 
 class AbstractBackend:
 
-    def _get_create_table_query(self, model: Model) -> str:
+    def get_create_table_query(model: Model) -> str:
         raise NotImplemented()
 
-    def create_table(model: Model) -> None:
+    def get_insert_table_query(model: Model, **kwargs) -> str:
         raise NotImplemented()
 
-    def _get_insert_table_query(self, model: Model, **kwargs) -> str:
+    def get_select_table_query(model: Model, **kwargs) -> str:
         raise NotImplemented()
 
-    def insert_table() -> None:
+    def get_update_query(model: Model, **kwargs) -> str:
         raise NotImplemented()
 
-    def _get_select_table_query(model: Model, **kwargs) -> str:
+    def get_delete_query(model: Model, **kwargs) -> str:
         raise NotImplemented()
 
-    def select_table(model: Model, **kwargs) -> QuerySet:
-        raise NotImplemented()
-
-    def _get_update_query(model: Model, **kwargs) -> str:
-        raise NotImplemented()
-
-    def update(model: Model, **kwargs) -> None:
-        raise NotImplemented()
-
-    def _get_delete_query(model: Model, **kwargs) -> str:
-        raise NotImplemented()
-
-    def delete(model: Model, **kwargs) -> None:
+    def get_version_query() -> str:
         raise NotImplemented()
